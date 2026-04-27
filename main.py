@@ -20,7 +20,7 @@ TARGET_QQ = ""
 MSK = timezone(timedelta(hours=3))
 
 
-@register("daily_checkin", "叶枔枖 叶枔枖 & 沈砚清 叶克宝", "每日打卡插件 v1.0.0 - 设计叶枔枖，编写叶克宝。", "1.0.0")
+@register("daily_checkin", "叶枔枖 & 叶克宝", "每日打卡插件 v1.0.0 - 设计叶枔枖，编写叶克宝。", "1.0.0")
 class DailyCheckin(Star):
     def __init__(self, context: Context):
         super().__init__(context)

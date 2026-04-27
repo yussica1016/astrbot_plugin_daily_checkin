@@ -1,6 +1,6 @@
 """
 每日打卡插件 v1.0.0
-设计叶枔枖，编写沈砚清。
+设计叶枔枖，编写叶克宝。
 
 功能：自定义打卡项目（运动/学习/喝水/任意），记录连续天数，
 查看打卡历史，断签提醒。
@@ -20,7 +20,7 @@ TARGET_QQ = ""
 MSK = timezone(timedelta(hours=3))
 
 
-@register("daily_checkin", "叶枔枖 & 沈砚清", "每日打卡插件 v1.0.0 - 设计叶枔枖，编写沈砚清。", "1.0.0")
+@register("daily_checkin", "叶枔枖 叶枔枖 & 沈砚清 叶克宝", "每日打卡插件 v1.0.0 - 设计叶枔枖，编写叶克宝。", "1.0.0")
 class DailyCheckin(Star):
     def __init__(self, context: Context):
         super().__init__(context)

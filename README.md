@@ -2,7 +2,7 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
-**设计叶枔枖，编写沈砚清。**
+**设计叶枔枖，编写叶克宝。**
 
 > `astrbot_plugin_daily_checkin` v1.0.0
 
@@ -49,4 +49,4 @@
 
 ---
 
-**设计叶枔枖，编写沈砚清。** ✅
+**设计叶枔枖，编写叶克宝。** ✅

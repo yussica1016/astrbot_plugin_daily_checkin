@@ -8,25 +8,40 @@
 
 import json
 import os
+import shutil
 import logging
 from datetime import datetime, timezone, timedelta
 
 from astrbot.api.event import filter, AstrMessageEvent
-from astrbot.api.star import Context, Star, register
+from astrbot.api import AstrBotConfig
+from astrbot.api.star import Context, Star, StarTools, register
 
 logger = logging.getLogger("astrbot_plugin_daily_checkin")
 
+# 只响应这个用户：在插件配置 target_user 里填，留空则不限制
 TARGET_QQ = ""
-MSK = timezone(timedelta(hours=3))
+# 时区：在插件配置 tz_offset 里改（默认 UTC+8）
+LOCAL_TZ = timezone(timedelta(hours=8))
 
 
 @register("daily_checkin", "叶枔枖 & 叶克宝", "每日打卡插件 v1.0.0 - 设计叶枔枖，编写叶克宝。", "1.0.0")
 class DailyCheckin(Star):
-    def __init__(self, context: Context):
+    def __init__(self, context: Context, config: AstrBotConfig = None):
         super().__init__(context)
-        self.data_path = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), "checkin_data.json"
-        )
+        global TARGET_QQ, LOCAL_TZ
+        cfg = config or {}
+        TARGET_QQ = str(cfg.get("target_user", "") or "").strip()
+        try:
+            LOCAL_TZ = timezone(timedelta(hours=float(cfg.get("tz_offset", 8))))
+        except (TypeError, ValueError):
+            LOCAL_TZ = timezone(timedelta(hours=8))
+        self.data_dir = str(StarTools.get_data_dir("astrbot_plugin_daily_checkin"))
+        os.makedirs(self.data_dir, exist_ok=True)
+        self.data_path = os.path.join(self.data_dir, "checkin_data.json")
+        # 旧版本把数据存在插件目录里：插件更新会丢，写文件还会触发热重载。自动搬到 data/plugin_data
+        old_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checkin_data.json")
+        if os.path.exists(old_path) and not os.path.exists(self.data_path):
+            shutil.copy2(old_path, self.data_path)
         self.data = self._load()
 
     def _load(self) -> dict:
@@ -46,10 +61,10 @@ class DailyCheckin(Star):
             logger.error(f"保存失败: {e}")
 
     def _today(self) -> str:
-        return datetime.now(MSK).strftime("%Y-%m-%d")
+        return datetime.now(LOCAL_TZ).strftime("%Y-%m-%d")
 
     def _parse_date(self, s: str) -> datetime:
-        return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=MSK)
+        return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=LOCAL_TZ)
 
     def _check_perm(self, event: AstrMessageEvent) -> bool:
         if not TARGET_QQ:

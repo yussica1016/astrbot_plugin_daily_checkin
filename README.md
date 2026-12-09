@@ -45,7 +45,7 @@
 
 ## 时区
 
-默认莫斯科时间（UTC+3），改 `MSK = timezone(timedelta(hours=3))` 即可。
+时区在 AstrBot 面板 → 插件 → 配置 里改 `tz_offset`（UTC 偏移小时数，默认 8 即 UTC+8）。
 
 ---
 
